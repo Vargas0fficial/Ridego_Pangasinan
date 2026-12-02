@@ -61,7 +61,7 @@ export default function RiderPage() {
   return (
     <div className="flex h-full flex-col">
       <Header />
-      <main className="relative min-h-0 flex-1">
+      <main className="rg-tabs relative min-h-0 flex-1">
         {tab === 'home' && <RiderHomeTab onGoActive={() => setTab('active')} />}
         {tab === 'requests' && <RequestsTab online={online} />}
         {tab === 'active' && <ActiveTab />}

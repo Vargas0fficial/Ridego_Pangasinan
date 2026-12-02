@@ -34,7 +34,7 @@ export function RidesTab({ role = 'passenger' }: { role?: 'passenger' | 'rider' 
   if (rides.length === 0) return <EmptyState icon={<Receipt size={28} />} title="No rides yet" text="Your completed and cancelled rides will show up here." />;
 
   return (
-    <div className="mx-auto h-full max-w-xl space-y-3 overflow-y-auto p-4">
+    <div className="rg-stagger mx-auto h-full max-w-xl space-y-3 overflow-y-auto p-4">
       <h2 className="font-display text-xl font-extrabold">My rides</h2>
       {rides.map((r) => (
         <RideHistoryCard key={r.id} ride={r} role={role} />

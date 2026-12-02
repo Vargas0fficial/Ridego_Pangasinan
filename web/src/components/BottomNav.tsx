@@ -23,12 +23,12 @@ export function BottomNav<T extends string>({ items, active, onChange }: { items
                   on ? 'text-primary' : 'text-muted'
                 }`}
               >
-                <span className={`grid h-7 w-12 place-items-center rounded-full transition ${on ? 'bg-primary-soft' : ''}`}>
+                <span key={on ? 'on' : 'off'} className={`grid h-7 w-12 place-items-center rounded-full ${on ? 'rg-nav-on bg-primary-soft' : ''}`}>
                   <Icon size={21} strokeWidth={on ? 2.5 : 2} />
                 </span>
                 {label}
                 {!!badge && (
-                  <span className="absolute right-[24%] top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-amber px-1 text-[10px] font-extrabold text-black">
+                  <span key={badge} className="rg-pop absolute right-[24%] top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-amber px-1 text-[10px] font-extrabold text-black">
                     {badge}
                   </span>
                 )}

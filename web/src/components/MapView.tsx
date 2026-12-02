@@ -30,6 +30,8 @@ export type MapViewProps = {
 };
 
 const pinIcon = (drop: boolean) => L.divIcon({ className: '', html: `<div class="rg-pin${drop ? ' drop' : ''}"></div>`, iconSize: [30, 30], iconAnchor: [15, 28] });
+const PICKUP_ICON = pinIcon(false);
+const DROPOFF_ICON = pinIcon(true);
 
 const SCOOTER = motoSvg(16);
 
@@ -121,7 +123,7 @@ export default function MapView({ pickup, dropoff, route, approach, riders = [],
   const bigRider = useMemo(() => riderIcon(false), []);
 
   return (
-      <div className="relative h-full w-full">
+    <div className="relative h-full w-full">
       <MapContainer
         center={[DEFAULT_CENTER.lat, DEFAULT_CENTER.lng]}
         zoom={13}
@@ -140,16 +142,16 @@ export default function MapView({ pickup, dropoff, route, approach, riders = [],
         {onTap && <Taps onTap={onTap} />}
         {route && route.length > 1 && (
           <>
-            <Polyline positions={route} pathOptions={{ color: '#ffffff', weight: 9, opacity: 0.9, lineCap: 'round' }} />
-            <Polyline positions={route} pathOptions={{ color: '#0B9A55', weight: 5, opacity: 1, lineCap: 'round' }} />
+            <Polyline positions={route} pathOptions={{ color: '#ffffff', weight: 9, opacity: 0.9, lineCap: 'round', className: 'rg-route' }} />
+            <Polyline positions={route} pathOptions={{ color: '#0B9A55', weight: 5, opacity: 1, lineCap: 'round', className: 'rg-route' }} />
           </>
         )}
-        {approach && approach.length > 1 && <Polyline positions={approach} pathOptions={{ color: '#0A2130', weight: 4, opacity: 0.75, dashArray: '2 9', lineCap: 'round' }} />}
+        {approach && approach.length > 1 && <Polyline positions={approach} pathOptions={{ color: '#0A2130', weight: 4, opacity: 0.75, dashArray: '2 9', lineCap: 'round', className: 'rg-approach' }} />}
         {riders.map((r, i) => (
           <Marker key={`${r.lat}-${r.lng}-${i}`} position={[r.lat, r.lng]} icon={smallRider} interactive={false} />
         ))}
-        {pickup && <Marker position={[pickup.lat, pickup.lng]} icon={pinIcon(false)} interactive={false} />}
-        {dropoff && <Marker position={[dropoff.lat, dropoff.lng]} icon={pinIcon(true)} interactive={false} />}
+        {pickup && <Marker position={[pickup.lat, pickup.lng]} icon={PICKUP_ICON} interactive={false} />}
+        {dropoff && <Marker position={[dropoff.lat, dropoff.lng]} icon={DROPOFF_ICON} interactive={false} />}
         {rider && <Marker position={[rider.lat, rider.lng]} icon={bigRider} zIndexOffset={1000} interactive={false} />}
         {me && <Marker position={[me.lat, me.lng]} icon={meIcon} zIndexOffset={500} interactive={false} />}
       </MapContainer>

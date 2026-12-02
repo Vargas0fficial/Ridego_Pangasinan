@@ -54,7 +54,7 @@ export function ChatPanel({ ride }: { ride: Ride }) {
           const mine = m.from === me;
           return (
             <div key={i} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
-              <div className={`max-w-[78%] rounded-2xl px-3.5 py-2.5 text-[15px] ${mine ? 'rounded-br-md bg-primary text-primary-on' : 'rounded-bl-md border border-line bg-surface2'}`}>
+              <div className={`rg-bubble ${mine ? 'rg-bubble-mine' : 'rg-bubble-theirs'} max-w-[78%] rounded-2xl px-3.5 py-2.5 text-[15px] ${mine ? 'rounded-br-md bg-primary text-primary-on' : 'rounded-bl-md border border-line bg-surface2'}`}>
                 {m.text}
                 <div className={`mt-0.5 text-[10px] ${mine ? 'text-primary-on/70' : 'text-muted'}`}>{fmtTime(m.at)}</div>
               </div>

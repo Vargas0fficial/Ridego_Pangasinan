@@ -20,7 +20,7 @@ export function RequestsTab({ online }: { online: boolean }) {
     );
   }
   return (
-    <div className="mx-auto h-full max-w-xl space-y-3 overflow-y-auto p-4">
+    <div className="rg-stagger mx-auto h-full max-w-xl space-y-3 overflow-y-auto p-4">
       <h2 className="font-display text-xl font-extrabold">Ride requests</h2>
       {offers.map((o) => (
         <div key={o.rideId} className="card">

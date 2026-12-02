@@ -81,7 +81,7 @@ export function RatingForm({ ride, onDone }: { ride: Ride; onDone: () => void })
               <div className="flex gap-1" role="radiogroup" aria-label="Star rating">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button key={n} role="radio" aria-checked={stars === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} onClick={() => setStars(n)} className="p-1">
-                    <Star size={36} className={n <= stars ? 'fill-amber text-amber' : 'text-line'} />
+                    <Star key={n <= stars ? 'on' : 'off'} size={36} className={n <= stars ? 'rg-star fill-amber text-amber' : 'text-line'} />
                   </button>
                 ))}
               </div>

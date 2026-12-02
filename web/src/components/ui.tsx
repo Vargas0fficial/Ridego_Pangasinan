@@ -16,7 +16,7 @@ export function Toasts() {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className={`rg-fade pointer-events-auto flex max-w-md items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold shadow-lg ${
+          className={`rg-toast pointer-events-auto flex max-w-md items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold shadow-lg ${
             t.kind === 'error' ? 'bg-danger text-white' : 'bg-[rgb(var(--chip))] text-[rgb(var(--chip-fg))]'
           }`}
         >
@@ -154,7 +154,7 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 export function EmptyState({ icon, title, text }: { icon: ReactNode; title: string; text: string }) {
   return (
     <div className="flex flex-col items-center gap-2 px-6 py-14 text-center">
-      <div className="grid h-16 w-16 place-items-center rounded-full bg-primary-soft text-primary-strong">{icon}</div>
+      <div className="rg-float grid h-16 w-16 place-items-center rounded-full bg-primary-soft text-primary-strong">{icon}</div>
       <h3 className="font-display text-lg font-bold">{title}</h3>
       <p className="max-w-xs text-sm text-muted">{text}</p>
     </div>
@@ -164,9 +164,9 @@ export function EmptyState({ icon, title, text }: { icon: ReactNode; title: stri
 export function ConnectionDot() {
   const { connected } = useApp();
   return (
-    <span className="mt-0.5 flex items-center gap-1.5 text-[11px] font-semibold leading-none text-muted" title={connected ? 'Live updates on' : 'Reconnecting…'}>
+    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-muted" title={connected ? 'Live updates on' : 'Reconnecting…'}>
       <span className={`h-2 w-2 rounded-full ${connected ? 'bg-primary' : 'bg-amber'}`} />
-      {connected ? 'Connected' : 'Reconnecting…'}
+      {connected ? 'Live' : 'Reconnecting…'}
     </span>
   );
 }
